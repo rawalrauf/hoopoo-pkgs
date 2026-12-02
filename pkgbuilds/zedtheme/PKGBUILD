@@ -1,0 +1,17 @@
+pkgname=zedtheme
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Live theme switching for Zed in Hoopoo - automatically synchronize your Zed editor theme with your Hoopoo system theme"
+arch=('any')
+url="https://github.com/hoopoo/hoopoo-pkgs"
+depends=('bash' 'zed')
+backup=()
+
+package() {
+    cd "$srcdir"
+
+    # Install main scripts
+    install -Dm755 ../zedtheme "$pkgdir/usr/bin/zedtheme"
+    install -Dm755 ../zedtheme-generator.sh "$pkgdir/usr/bin/zedtheme-generator.sh"
+    install -Dm644 ../zedtheme-theme.tpl "$pkgdir/usr/bin/zedtheme-theme.tpl"
+}
