@@ -95,7 +95,7 @@ setup_hoopoo_hook() {
 
     local hook_marker_start="# >>> zedtheme hook - do not edit >>>"
     local hook_marker_end="# <<< zedtheme hook - do not edit <<<"
-    local hook_command='zedtheme set "$1"'
+    local hook_command='command -v zedtheme >/dev/null 2>&1 && command -v zeditor >/dev/null 2>&1 && zedtheme set "$1"'
 
     if [[ ! -f "$THEME_SET_HOOK" ]]; then
         cat > "$THEME_SET_HOOK" << 'EOF'
